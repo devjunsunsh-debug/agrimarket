@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriMarket Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p50:#F1F8F1;--p100:#E8F5E9;--p300:#81C784;--p600:#2E7D32;--p700:#1B5E20;
+  --s600:#B85C00;--acc:#F4A62A;--acc100:#FDF0D9;
+  --ink900:#1F2A1F;--ink700:#3E4A3E;--ink500:#6B756B;--ink300:#C9CFC9;--ink100:#F1F3F0;
+  --bg:#F7F8F5;--w:#fff;--err:#C62828;--warn:#9A5B00;--info:#1565C0;
+  --pend-bg:#FFF4D6;--pend:#8A5A00;--acc-bg:#E8F5E9;--accd:#1B5E20;--rej-bg:#FDECEA;--rej:#B71C1C;--ent-bg:#E3F0FB;--ent:#0D47A1;
+  --r8:8px;--r12:12px;--sh1:0 1px 2px rgba(31,42,31,.08),0 1px 3px rgba(31,42,31,.06);--sh2:0 4px 12px rgba(31,42,31,.10);--sh3:0 12px 32px rgba(31,42,31,.18);
+}
+/* El prototipo usa la paleta clara del UI Kit en cualquier tema del sistema */
+:root:not([data-theme="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink900);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:600;margin:0;line-height:1.25}
+h1{font-size:32px} h2{font-size:24px} h3{font-size:20px}
+a{color:var(--p700)}
+button,input,select,textarea{font:inherit;color:inherit}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.muted{color:var(--ink500)} .small{font-size:14px} .xs{font-size:12px}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.stack>*+*{margin-top:16px}
+.price{font-family:Poppins,Inter;font-weight:600;font-size:20px;color:var(--ink900)}
+/* Header */
+.hdr{background:var(--w);border-bottom:1px solid var(--ink300);position:sticky;top:0;z-index:5}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--p700);font-family:Poppins;font-weight:600;font-size:22px}
+.logo svg{flex:none}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;color:var(--ink700);font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
+.nav a.act{color:var(--p700);border-color:var(--p600)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--s600);color:#fff;font-size:12px;font-weight:700;margin-left:4px}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:999px;background:var(--p100);color:var(--p700);display:flex;align-items:center;justify-content:center;font-weight:700}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:var(--r8);border:2px solid transparent;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--p600);color:#fff}
+.btn.pri:hover{background:var(--p700)}
+.btn.sec{background:var(--w);color:var(--p700);border-color:var(--p600)}
+.btn.txt{background:none;color:var(--p700);padding:0 8px}
+.btn.dan{background:var(--w);color:var(--err);border-color:var(--err)}
+.btn.wa{background:#1B7A43;color:#fff}
+.btn.sm{height:40px;padding:0 14px;font-size:14px}
+.btn.block{width:100%}
+.btn[disabled]{background:var(--ink100);color:var(--ink500);border-color:var(--ink100);cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+/* Chips & badges */
+.chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink300);background:var(--w);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink700)}
+.chip.on{background:var(--p100);border-color:var(--p600);color:var(--p700)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600}
+.badge::before{content:"";width:8px;height:8px;border-radius:99px;background:currentColor}
+.b-pend{background:var(--pend-bg);color:var(--pend)} .b-acc{background:var(--acc-bg);color:var(--accd)}
+.b-rej{background:var(--rej-bg);color:var(--rej)} .b-ent{background:var(--ent-bg);color:var(--ent)}
+.b-vis{background:var(--p100);color:var(--p700)} .b-off{background:var(--ink100);color:var(--ink500)}
+.seal{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--p700);background:var(--p50);border:1px solid var(--p300);border-radius:999px;padding:3px 10px}
+/* Cards */
+.card{background:var(--w);border-radius:var(--r12);box-shadow:var(--sh1);border:1px solid #E3E6E2}
+.pad{padding:24px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pcard{display:block;text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .15s}
+.pcard:hover{box-shadow:var(--sh2)}
+.pcard .body{padding:14px 16px 16px}
+.pcard .nm{font-weight:600;font-size:17px}
+.pcard .loc{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink500);margin:2px 0 8px}
+.art{display:block;width:100%;height:auto}
+/* Fields */
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.req{color:var(--err)}
+.inp{width:100%;height:48px;border:1.5px solid var(--ink300);border-radius:var(--r8);padding:0 14px;background:var(--w)}
+textarea.inp{height:96px;padding:12px 14px;resize:vertical}
+.inp:focus{border-color:var(--p600)}
+.inp.bad{border-color:var(--err)}
+.help{font-size:13px;color:var(--ink500);margin-top:6px}
+.errmsg{display:flex;gap:8px;align-items:flex-start;background:var(--rej-bg);color:var(--rej);border-radius:var(--r8);padding:12px 14px;font-size:14px;font-weight:500}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fgrid .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--p600);margin-top:1px;flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:var(--r8);border:1.5px solid var(--ink300);background:var(--w);font-weight:500;cursor:pointer}
+.seg input:checked+span{background:var(--p100);border-color:var(--p600);color:var(--p700);font-weight:600}
+.drop{border:2px dashed var(--p300);background:var(--p50);border-radius:var(--r12);padding:28px;text-align:center;color:var(--p700)}
+/* Search */
+.search{display:flex;gap:8px;background:var(--w);border-radius:var(--r12);padding:8px;box-shadow:var(--sh2)}
+.search .inp{border:none;height:52px;font-size:17px}
+.search .inp:focus{outline:none}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--p700),var(--p600));color:#fff;padding:48px 0 56px}
+.hero h1{font-size:40px;color:#fff}
+.hero p{font-size:18px;opacity:.92;margin:8px 0 24px}
+.band{background:var(--acc100);border:1px solid #F3D9A6;border-radius:var(--r12);padding:20px 24px;display:flex;align-items:center;gap:20px}
+/* Panel layout */
+.app{display:flex;min-height:100vh}
+.side{width:248px;flex:none;background:var(--w);border-right:1px solid var(--ink300);padding:20px 16px;display:flex;flex-direction:column;gap:4px;min-height:100vh}
+.side .logo{padding:4px 8px 20px}
+.side a.it{display:flex;align-items:center;gap:12px;height:48px;padding:0 12px;border-radius:var(--r8);text-decoration:none;color:var(--ink700);font-weight:500}
+.side a.it.act{background:var(--p100);color:var(--p700);font-weight:600}
+.side a.it .cnt{margin-left:auto}
+.side .who{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px;border-top:1px solid var(--ink100)}
+.main{flex:1;min-width:0;padding:32px 40px 48px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kpi{padding:18px 20px}
+.kpi .v{font-family:Poppins;font-weight:600;font-size:30px}
+.kpi .l{font-size:14px;color:var(--ink500)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--ink500);text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;border-bottom:1px solid var(--ink300);background:var(--ink100)}
+.tbl td:first-child.muted{white-space:nowrap;width:1%}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--ink100);vertical-align:middle}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:var(--p50)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ink300);margin-bottom:20px}
+.tabs a{padding:12px 16px;text-decoration:none;color:var(--ink700);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.act{color:var(--p700);border-color:var(--p600);font-weight:600}
+.thumb{width:48px;height:36px;border-radius:6px;overflow:hidden;flex:none}
+.thumb svg{width:100%;height:100%}
+.list .li{display:flex;align-items:center;gap:16px;padding:14px 4px;border-bottom:1px solid var(--ink100);text-decoration:none;color:inherit}
+.list .li:hover{background:var(--p50)}
+/* timeline */
+.tl{display:flex;gap:0;margin:8px 0 4px}
+.tl .st{flex:1;text-align:center;position:relative;font-size:14px;color:var(--ink500)}
+.tl .st .dot{width:32px;height:32px;border-radius:99px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:var(--ink100);border:2px solid var(--ink300);position:relative;z-index:1;font-weight:700;font-size:14px}
+.tl .st.done .dot{background:var(--p600);border-color:var(--p600);color:#fff}
+.tl .st.done{color:var(--ink900);font-weight:600}
+.tl .st.rej .dot{background:var(--err);border-color:var(--err);color:#fff}
+.tl .st:not(:last-child)::after{content:"";position:absolute;top:16px;left:50%;width:100%;height:2px;background:var(--ink300)}
+.tl .st.done:not(:last-child)::after{background:var(--p600)}
+/* modal & toast */
+.ov{position:fixed;inset:0;background:rgba(31,42,31,.5);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov.on{display:flex}
+.modal{background:var(--w);border-radius:var(--r12);box-shadow:var(--sh3);width:520px;max-width:100%;padding:28px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink900);color:#fff;border-radius:var(--r8);padding:14px 20px;display:none;align-items:center;gap:10px;box-shadow:var(--sh3);z-index:40;font-weight:500}
+.toast.on{display:flex}
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:18px;height:160px;padding-top:10px;border-bottom:1px solid var(--ink300)}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:13px;color:var(--ink700)}
+.bars .b i{display:block;width:100%;max-width:44px;background:var(--p600);border-radius:4px 4px 0 0}
+.bars .b.cur i{background:var(--p700)}
+.blab{display:flex;gap:18px}.blab span{flex:1;text-align:center;font-size:13px;color:var(--ink500);padding-top:6px}
+.stk{display:flex;height:28px;border-radius:6px;overflow:hidden}
+.leg{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* bottom nav (mobile) */
+.bnav{display:none}
+/* prototype index (hidden in screenshots) */
+.proto-fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink900);color:#fff;border:none;border-radius:999px;height:44px;padding:0 18px;font-weight:600;cursor:pointer;box-shadow:var(--sh3)}
+.proto-idx{position:fixed;right:16px;bottom:70px;z-index:50;background:var(--w);border-radius:var(--r12);box-shadow:var(--sh3);padding:16px;width:320px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;display:none;font-size:14px}
+.proto-idx.on{display:block}
+.proto-idx b{display:block;margin:10px 0 4px;color:var(--ink500);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.proto-idx a{display:block;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--ink900)}
+.proto-idx a:hover{background:var(--p50)}
+body.shot .proto-fab,body.shot .proto-idx,body.shot .proto-only{display:none!important}
+.version-tag{position:absolute;top:12px;right:12px;background:var(--ink900);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:4px 8px}
+/* ---------- Responsive: tableta y móvil ---------- */
+@media (max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .side{width:208px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  h1{font-size:26px} h2{font-size:21px}
+  .hero{padding:28px 0 32px}.hero h1{font-size:28px}.hero p{font-size:16px}
+  .hdr .wrap{height:60px;gap:12px}
+  .hdr .nav,.hide-m{display:none!important}
+  .logo{font-size:19px}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pcard .body{padding:10px 12px 12px}.pcard .nm{font-size:15px}.price{font-size:17px}
+  .pcard .seal{display:none}
+  .fgrid{grid-template-columns:1fr}
+  .band{flex-direction:column;align-items:flex-start}
+  .split{flex-direction:column!important}
+  .split>*{width:100%!important;flex:none!important}
+  .app{display:block;padding-bottom:72px}
+  .side{display:none}
+  .main{padding:20px 16px 32px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:12px}
+  .kpi{padding:14px}.kpi .v{font-size:24px}
+  .tbl .hm{display:none}
+  .tbl th,.tbl td{padding:10px 8px}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--w);border-top:1px solid var(--ink300);z-index:20}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;text-decoration:none;color:var(--ink500)}
+  .bnav a.act{color:var(--p700);font-weight:700}
+  .mtop{display:flex!important}
+  .chips{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px}
+  .chips .chip{flex:none}
+  .tl .st{font-size:12px}
+  .pad{padding:18px}
+  .ptitle{flex-direction:column;align-items:flex-start!important}
+}
+.mtop{display:none;align-items:center;gap:12px;height:60px;padding:0 16px;background:var(--w);border-bottom:1px solid var(--ink300);position:sticky;top:0;z-index:5}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="ov" id="ov"></div>
+<div class="toast" id="toast"></div>
+<button class="proto-fab" id="fab" aria-expanded="false">☰ Pantallas</button>
+<nav class="proto-idx" id="idx" aria-label="Índice de pantallas"></nav>
+
+<script>
+/* ===================== Datos ===================== */
+const PRODUCTS = [
+  {id:'fresa',  n:'Fresa fresca',      p:7000,  u:'kg',     q:'40 kg',       m:'Subachoque', f:'Finca El Rosal',      who:'Hernando Rodríguez', cat:'Frutas'},
+  {id:'papa',   n:'Papa pastusa',      p:45000, u:'bulto',  q:'18 bultos',   m:'Facatativá', f:'Finca La Esperanza',  who:'Gloria Cárdenas',    cat:'Tubérculos'},
+  {id:'arveja', n:'Arveja verde',      p:5500,  u:'libra',  q:'60 libras',   m:'Madrid',     f:'Finca San José',      who:'Luis Pinzón',        cat:'Verduras'},
+  {id:'mora',   n:'Mora de Castilla',  p:6000,  u:'kg',     q:'25 kg',       m:'Funza',      f:'Finca Santa Lucía',   who:'Marta Suárez',       cat:'Frutas'},
+  {id:'cuajada',n:'Cuajada campesina', p:9000,  u:'unidad', q:'30 unidades', m:'Mosquera',   f:'Finca Los Alpes',     who:'Jorge Rincón',       cat:'Lácteos'},
+  {id:'tomate', n:'Tomate chonto',     p:3800,  u:'kg',     q:'50 kg',       m:'Subachoque', f:'Finca El Rosal',      who:'Hernando Rodríguez', cat:'Verduras'},
+  {id:'uchuva', n:'Uchuva',            p:8500,  u:'kg',     q:'15 kg',       m:'Subachoque', f:'Finca Buenavista',    who:'Rosa Méndez',        cat:'Frutas'},
+  {id:'lechuga',n:'Lechuga crespa',    p:2500,  u:'unidad', q:'80 unidades', m:'Madrid',     f:'Finca San José',      who:'Luis Pinzón',        cat:'Verduras'},
+];
+const P = id => PRODUCTS.find(p=>p.id===id);
+const cop = n => '$' + n.toLocaleString('es-CO').replace(/,/g,'.');
+const UNIT = {kg:'kg', libra:'lb', bulto:'bulto', unidad:'unidad'};
+
+// Solicitudes del consumidor (Laura)
+const MYREQ = [
+  {id:'s-1042', pid:'fresa', qty:10, total:70000, date:'Sáb 14 nov 2026', place:'Parque principal de Funza', st:'pend', sent:'Hoy, 9:40 a. m.'},
+  {id:'s-1031', pid:'mora',  qty:3,  total:18000, date:'Mar 10 nov 2026', place:'Parque principal de Funza', st:'acc',  sent:'Hace 2 días', phone:'312 456 7890'},
+  {id:'s-1007', pid:'papa',  qty:1,  total:45000, date:'Sáb 31 oct 2026', place:'Recoger en la finca',       st:'ent',  sent:'27 oct 2026'},
+  {id:'s-0998', pid:'cuajada',qty:4, total:36000, date:'Dom 25 oct 2026', place:'Parque principal de Funza', st:'rej',  sent:'22 oct 2026', why:'Sin disponibilidad para esa fecha'},
+];
+// Solicitudes recibidas por el productor (Hernando)
+const INREQ = [
+  {id:'s-1042', who:'Laura Martínez', pid:'fresa',  qty:10, total:70000,  date:'Sáb 14 nov', place:'Parque principal de Funza', st:'pend', phone:'301 222 3344', note:'Si puede, fresas no tan maduras, son para postre del domingo.'},
+  {id:'s-1040', who:'Pedro Gómez',    pid:'tomate', qty:20, total:76000,  date:'Lun 16 nov', place:'Plaza de mercado de Mosquera', st:'pend', phone:'310 555 1290'},
+  {id:'s-1038', who:'Ana Sofía Ruiz', pid:'fresa',  qty:5,  total:35000,  date:'Mar 17 nov', place:'Recoger en la finca', st:'pend', phone:'320 777 8811'},
+  {id:'s-1029', who:'Camilo Torres',  pid:'tomate', qty:10, total:38000,  date:'Jue 12 nov', place:'Recoger en la finca', st:'acc',  phone:'315 444 0099'},
+  {id:'s-1015', who:'Diana Peña',     pid:'fresa',  qty:8,  total:56000,  date:'Sáb 7 nov',  place:'Parque principal de Funza', st:'ent', phone:'300 123 4455'},
+];
+const ST = {pend:['b-pend','Pendiente'], acc:['b-acc','Aceptada'], rej:['b-rej','Rechazada'], ent:['b-ent','Entregada']};
+const badge = s => `<span class="badge ${ST[s][0]}">${ST[s][1]}</span>`;
+
+/* ===================== Estado ===================== */
+const state = { role:'public', next:null, accepted:false, rejected:false, delivered:false, published:false };
+
+/* ===================== Iconos ===================== */
+const I = {
+  search:'<path d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/>',
+  pin:'<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>',
+  home:'<path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3L12 3Z"/>',
+  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4V7Zm9-2L6 7.6l6 2.6 6-2.6L12 5Zm-7 4.2v6.5l6 2.7V12L5 9.2Zm14 0L13 12v6.4l6-2.7V9.2Z"/>',
+  inbox:'<path d="M4 4h16l2 9v7H2v-7l2-9Zm1.6 2-1.5 7H9a3 3 0 0 0 6 0h4.9l-1.5-7H5.6Z"/>',
+  user:'<path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.3-8 5v2h16v-2c0-2.7-3.6-5-8-5Z"/>',
+  out:'<path d="M10 3H4v18h6v-2H6V5h4V3Zm6 4-1.4 1.4 2.6 2.6H9v2h8.2l-2.6 2.6L16 17l5-5-5-5Z"/>',
+  plus:'<path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/>',
+  check:'<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/>',
+  x:'<path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4 6.4 5Z"/>',
+  shield:'<path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/>',
+  wa:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/>',
+  camera:'<path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',
+  chart:'<path d="M3 3h2v16h16v2H3V3Zm4 9h3v6H7v-6Zm5-5h3v11h-3V7Zm5 3h3v8h-3v-8Z"/>',
+  tag:'<path d="M3 3h8l10 10-8 8L3 11V3Zm4 2.5A1.5 1.5 0 1 0 7 8.5a1.5 1.5 0 0 0 0-3Z"/>',
+  flag:'<path d="M5 3h10l-.4 2H20v10h-7l-.4-2H7v8H5V3Z"/>',
+  eye:'<path d="M12 5C6.5 5 2.7 9.2 1.5 12c1.2 2.8 5 7 10.5 7s9.3-4.2 10.5-7C21.3 9.2 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>',
+  back:'<path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/>',
+  cal:'<path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7ZM5 9h14v11H5V9Z"/>',
+  info:'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/>',
+  menu:'<path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/>',
+  bag:'<path d="M7 7V6a5 5 0 0 1 10 0v1h3l1 14H3L4 7h3Zm2 0h6V6a3 3 0 0 0-6 0v1Z"/>',
+};
+const ic = (k,s=20,c='currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" aria-hidden="true">${I[k]}</svg>`;
+const LOGO = `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2E7D32"/><path d="M17 26c0-7 3-11 9-13-1 6-4 10-9 13Z" fill="#81C784"/><path d="M17 26c0-6-3-10-9-11 1 6 4 9 9 11Z" fill="#E8F5E9"/><rect x="16" y="14" width="2" height="13" rx="1" fill="#E8F5E9"/><circle cx="17" cy="10" r="3" fill="#F4A62A"/></svg>`;
+
+/* ===================== Ilustraciones de producto ===================== */
+function art(id){
+  const bg = {fresa:'#FDECEA',papa:'#F6EBDD',arveja:'#E8F5E9',mora:'#EFE6F3',cuajada:'#F1F3F0',tomate:'#FDE8E3',uchuva:'#FFF4D6',lechuga:'#EAF6E4'}[id];
+  let g='';
+  if(id==='fresa'){ const s=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -18c14 0 20 8 18 18-3 14-12 22-18 26-6-4-15-12-18-26-2-10 4-18 18-18Z" fill="#D32F2F"/><path d="M-12 -16l6 5 6-8 6 8 6-5-4 9H-8Z" fill="#2E7D32"/>${[[-8,-4],[0,0],[8,-4],[-5,8],[5,8],[0,16]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="1.2" ry="1.8" fill="#FFD54F"/>`).join('')}</g>`; g=s(70,58,-14)+s(118,64,12)+s(96,48,0); }
+  if(id==='papa'){ g=[[66,70,30,22,'#C8A06A'],[118,72,28,20,'#B98D55'],[92,56,30,22,'#D2AE7A']].map(([x,y,a,b,c])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/><circle cx="${x-8}" cy="${y-4}" r="2" fill="#8D6B3F"/><circle cx="${x+9}" cy="${y+5}" r="2" fill="#8D6B3F"/>`).join(''); }
+  if(id==='arveja'){ const pod=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-46 0C-30-20 30-20 46 0 30 16-30 16-46 0Z" fill="#43A047"/>${[-28,-10,8,26].map(a=>`<circle cx="${a}" cy="-1" r="8" fill="#7CB342"/>`).join('')}<path d="M-46 0C-30-20 30-20 46 0" fill="none" stroke="#2E7D32" stroke-width="3"/></g>`; g=pod(92,52,-8)+pod(98,82,6); }
+  if(id==='mora'){ const b=(x,y)=>[[0,0],[8,0],[-8,0],[4,7],[-4,7],[0,14],[4,-7],[-4,-7]].map(([a,c])=>`<circle cx="${x+a}" cy="${y+c}" r="5.5" fill="#4A148C"/><circle cx="${x+a-1.5}" cy="${y+c-1.5}" r="1.5" fill="#9C6ACF"/>`).join('')+`<path d="M${x-6} ${y-12}l6 4 6-4" stroke="#2E7D32" stroke-width="3" fill="none"/>`; g=b(70,62)+b(100,52)+b(124,70); }
+  if(id==='cuajada'){ g=`<ellipse cx="96" cy="84" rx="50" ry="12" fill="#D9D3C2"/><rect x="46" y="48" width="100" height="36" fill="#FFFDF6"/><ellipse cx="96" cy="48" rx="50" ry="13" fill="#FFF8E7"/><ellipse cx="96" cy="84" rx="50" ry="12" fill="none" stroke="#E2DAC4" stroke-width="2"/><path d="M60 92h72" stroke="#7CB342" stroke-width="6" stroke-linecap="round"/>`; }
+  if(id==='tomate'){ const t=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E53935"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/5}" fill="#EF9A9A"/><path d="M${x-9} ${y-r+2}l9 5 9-5-4 8h-10Z" fill="#2E7D32"/>`; g=t(70,66,24)+t(120,68,22)+t(96,50,22); }
+  if(id==='uchuva'){ const u=(x,y)=>`<path d="M${x} ${y-26}c18 4 26 22 16 36-6 8-26 8-32 0-10-14-2-32 16-36Z" fill="#E7D3A0"/><circle cx="${x}" cy="${y+2}" r="12" fill="#FFA000"/><circle cx="${x-4}" cy="${y-2}" r="3" fill="#FFD54F"/>`; g=u(66,66)+u(124,66)+u(96,56); }
+  if(id==='lechuga'){ g=`<circle cx="96" cy="66" r="38" fill="#8BC34A"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="96" cy="44" rx="18" ry="24" fill="#7CB342" transform="rotate(${a} 96 66)"/>`).join('')}<circle cx="96" cy="66" r="20" fill="#C5E1A5"/><path d="M96 50v32M84 60l12 8 12-8" stroke="#689F38" stroke-width="2.5" fill="none"/>`; }
+  return `<svg class="art" viewBox="0 0 192 128" role="img" aria-label="Foto de ${P(id).n}, ${P(id).f}"><rect width="192" height="128" fill="${bg}"/><ellipse cx="96" cy="112" rx="70" ry="8" fill="#000" opacity=".06"/>${g}</svg>`;
+}
+
+/* ===================== Piezas comunes ===================== */
+function header(active){
+  const logged = state.role==='consumer';
+  return `<header class="hdr"><div class="wrap">
+    <a class="logo" href="#P01">${LOGO}AgriMarket</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#P01" class="${active==='cat'?'act':''}">Catálogo</a>
+      <a href="${logged?'#C03':'#P05'}" class="${active==='req'?'act':''}">Mis solicitudes${logged?'<span class="cnt" aria-label="1 solicitud pendiente">1</span>':''}</a>
+    </nav>
+    <div class="right">
+      ${logged ? `<a class="btn txt hide-m" href="#C05">Laura M.</a><a href="#C05" class="avatar" aria-label="Mi perfil">LM</a>`
+               : `<a class="btn sec sm hide-m" href="#P06">Vender en AgriMarket</a><a class="btn pri sm" href="#P05">Iniciar sesión</a>`}
+    </div></div></header>`;
+}
+function footer(){ return `<footer style="border-top:1px solid var(--ink300);background:var(--w);margin-top:56px"><div class="wrap row" style="justify-content:space-between;padding:22px 32px;font-size:14px;color:var(--ink500)"><span>© 2026 AgriMarket · Sabana de Bogotá</span><span>Pago contra entrega · Sin comisiones para el productor</span></div></footer>`; }
+function pcard(p){
+  return `<a class="card pcard" href="#P03" aria-label="${p.n}, ${cop(p.p)} por ${p.u}, ${p.m}">${art(p.id)}<div class="body">
+    <div class="nm">${p.n}</div>
+    <div class="loc">${ic('pin',16)}${p.m} · ${p.f}</div>
+    <div class="row" style="justify-content:space-between;gap:8px"><span class="price">${cop(p.p)} <span class="small muted" style="font-family:Inter;font-weight:500">/ ${UNIT[p.u]}</span></span><span class="seal">${ic('shield',14)}Contra entrega</span></div>
+  </div></a>`;
+}
+const CATS = ['Todos','Frutas','Verduras','Tubérculos','Lácteos'];
+function chips(on, muni){
+  return `<div class="row chips" style="gap:10px">${CATS.map(c=>`<a class="chip ${c===on?'on':''}" href="${c==='Todos'?'#P01':'#P02'}">${c}</a>`).join('')}
+    <span style="width:1px;height:28px;background:var(--ink300);margin:0 4px"></span>
+    <a class="chip ${muni?'on':''}" href="#P02">${ic('pin',18)}${muni||'Municipio'} ▾</a></div>`;
+}
+function side(role, act){
+  const items = role==='prod'
+    ? [['R01','home','Panel'],['R02','box','Mis productos'],['R04','inbox','Solicitudes',3],['R06','user','Perfil y finca']]
+    : [['A01','chart','Panel'],['A02','tag','Categorías'],['A03','flag','Moderación',2]];
+  const who = role==='prod' ? ['HR','Hernando Rodríguez','Finca El Rosal'] : ['AD','Administración','AgriMarket'];
+  return `<aside class="side" aria-label="Menú lateral"><a class="logo" href="#${role==='prod'?'R01':'A01'}">${LOGO}AgriMarket</a>
+    ${items.map(([id,i,l,c])=>`<a class="it ${id===act?'act':''}" href="#${id}">${ic(i)}${l}${c?`<span class="cnt">${c}</span>`:''}</a>`).join('')}
+    <a class="it" href="#P01">${ic('out')}Salir</a>
+    <div class="who"><span class="avatar">${who[0]}</span><div style="line-height:1.25"><div style="font-weight:600;font-size:14px">${who[1]}</div><div class="xs muted">${who[2]}</div></div></div></aside>
+    <nav class="bnav" aria-label="Menú inferior">${items.map(([id,i,l])=>`<a class="${id===act?'act':''}" href="#${id}">${ic(i,24)}${{'Mis productos':'Productos','Perfil y finca':'Perfil'}[l]||l}</a>`).join('')}</nav>`;
+}
+function mtop(title, back){ return `<div class="mtop">${back?`<a href="#${back}" aria-label="Volver" style="color:var(--ink900)">${ic('back',24)}</a>`:LOGO}<b style="font-size:17px">${title}</b></div>`; }
+function app(role, act, title, body, back){ return `<div class="app">${side(role,act)}<div style="flex:1;min-width:0">${mtop(title,back)}<main class="main">${body}</main></div></div>`; }
+function ptitle(t, sub, action){ return `<div class="row ptitle" style="justify-content:space-between;align-items:flex-end;margin-bottom:24px"><div><h1 style="font-size:28px">${t}</h1>${sub?`<div class="muted" style="margin-top:4px">${sub}</div>`:''}</div>${action||''}</div>`; }
+
+/* ===================== Pantallas ===================== */
+const S = {};
+
+// ---- Zona pública
+S.P01 = () => `${header('cat')}
+  <section class="hero"><div class="wrap">
+    <h1>Productos frescos, directo de la finca</h1>
+    <p>Compra a productores de la Sabana de Bogotá. Pagas cuando recibes.</p>
+    <form class="search" onsubmit="go('P02');return false" role="search"><input class="inp" placeholder="¿Qué producto buscas? Ej.: fresa, Subachoque" aria-label="Buscar productos"><button class="btn pri">${ic('search')}Buscar</button></form>
+  </div></section>
+  <div class="wrap" style="padding-top:28px">
+    ${state.role==='consumer' ? `<a href="#C03" class="card pad row" style="text-decoration:none;color:inherit;margin-bottom:24px;gap:16px;border-left:4px solid var(--acc)"><div class="thumb" style="width:64px;height:48px">${art('fresa')}</div><div style="flex:1"><div class="small muted">Tu último pedido</div><b>Fresa fresca · 10 kg · Finca El Rosal</b></div>${badge('pend')}<span class="btn sec sm">Ver mis solicitudes</span></a>` : ''}
+    ${chips('Todos')}
+    <div class="row" style="justify-content:space-between;margin:28px 0 16px"><h2>Cosechas disponibles esta semana</h2><span class="muted small">8 productos · 6 fincas</span></div>
+    <div class="pgrid">${PRODUCTS.map(pcard).join('')}</div>
+    ${state.role!=='consumer' ? `<div class="band" style="margin-top:32px">${ic('box',40,'#B85C00')}<div style="flex:1"><h3>¿Eres productor? Vende tu cosecha sin intermediarios</h3><div class="muted">Publicar es gratis y no cobramos comisión. Tus clientes te pagan al recibir.</div></div><a class="btn pri" href="#P06">Vender en AgriMarket</a></div>` : ''}
+  </div>${footer()}`;
+
+S.P02 = () => { const r = PRODUCTS.filter(p=>p.cat==='Frutas'&&p.m==='Subachoque');
+  return `${header('cat')}<div class="wrap" style="padding-top:28px">
+  <div class="small muted"><a href="#P01">Catálogo</a> › Frutas › Subachoque</div>
+  <form class="search" onsubmit="return false" style="margin:16px 0 20px;box-shadow:var(--sh1);border:1px solid var(--ink300)"><input class="inp" value="" placeholder="Busca por producto, finca o municipio" aria-label="Buscar"><button class="btn pri">${ic('search')}Buscar</button></form>
+  ${chips('Frutas','Subachoque')}
+  <div class="row" style="justify-content:space-between;margin:24px 0 16px"><h2>Frutas en Subachoque</h2><div class="row small" style="gap:8px"><span class="muted">Ordenar por</span><select class="inp" style="width:auto;height:40px"><option>Más recientes</option><option>Menor precio</option></select></div></div>
+  <p class="muted" style="margin:-8px 0 16px">${r.length} resultados · <a href="#P02E">ver ejemplo sin resultados</a></p>
+  <div class="pgrid">${r.map(pcard).join('')}</div></div>${footer()}`; };
+
+S.P02E = () => `${header('cat')}<div class="wrap" style="padding-top:28px">
+  <form class="search" onsubmit="return false" style="margin:0 0 20px;box-shadow:var(--sh1);border:1px solid var(--ink300)"><input class="inp" value="aguacate hass" aria-label="Buscar"><button class="btn pri">${ic('search')}Buscar</button></form>
+  ${chips('Frutas','Subachoque')}
+  <div class="card" style="margin-top:28px;padding:56px 24px;text-align:center"><div style="width:72px;height:72px;border-radius:99px;background:var(--p100);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:var(--p700)">${ic('search',36)}</div>
+  <h2>No encontramos «aguacate hass» en Subachoque</h2><p class="muted">Prueba con otro municipio cercano o revisa todas las frutas disponibles.</p>
+  <div class="row" style="justify-content:center;margin-top:12px"><a class="chip" href="#P02">${ic('pin',18)}Madrid</a><a class="chip" href="#P02">${ic('pin',18)}Funza</a><a class="btn sec" href="#P02">Ver todas las frutas</a></div></div></div>${footer()}`;
+
+S.P03 = () => { const p=P('fresa'); return `${header('cat')}<div class="wrap" style="padding-top:24px">
+  <div class="small muted"><a href="#P02">Frutas en Subachoque</a> › ${p.n}</div>
+  <div class="row split" style="align-items:flex-start;gap:40px;margin-top:16px">
+    <div style="flex:1.1"><div class="card" style="overflow:hidden">${art('fresa')}</div>
+      <div class="row" style="gap:12px;margin-top:12px">${['fresa','fresa','fresa'].map((x,i)=>`<div class="card" style="width:96px;overflow:hidden;${i===0?'outline:3px solid var(--p600)':''}">${art(x)}</div>`).join('')}</div></div>
+    <div style="flex:1" class="stack">
+      <div><span class="chip on" style="height:30px;font-size:13px">Frutas</span></div>
+      <h1>${p.n}</h1>
+      <div><span class="price" style="font-size:32px">${cop(p.p)}</span> <span class="muted">por kilogramo</span></div>
+      <div class="row" style="gap:10px"><span class="badge b-vis">Disponible: ${p.q}</span><span class="seal" style="font-size:14px;padding:5px 12px">${ic('shield',16)}Pago contra entrega: pagas al recibir</span></div>
+      <p style="margin:0">Fresa variedad Albión, cosechada esta semana. Se entrega en canastilla. Ideal para jugos, postres y consumo en fresco.</p>
+      <a href="#P04" class="card pad row" style="text-decoration:none;color:inherit;gap:14px;padding:16px"><span class="avatar" style="width:52px;height:52px;font-size:18px">HR</span><div style="flex:1"><b>${p.who}</b><div class="small muted">${ic('pin',14)} ${p.f} · ${p.m} · Productor en AgriMarket desde 2026</div></div><span class="btn txt sm">Ver perfil</span></a>
+      <a class="btn pri block" style="height:56px;font-size:17px" href="#C01" onclick="return needLogin('C01')">${ic('bag')}Solicitar compra</a>
+      <div class="small muted">${ic('info',16)} Envías una solicitud; el productor la acepta y acuerdan la entrega por WhatsApp.</div>
+    </div></div>
+  <h2 style="margin:40px 0 16px">Más de ${p.f}</h2><div class="pgrid">${[P('tomate')].map(pcard).join('')}</div></div>${footer()}`; };
+
+S.P04 = () => `${header('cat')}<div class="wrap" style="padding-top:24px">
+  <div class="card pad row" style="gap:24px;padding:32px"><span class="avatar" style="width:96px;height:96px;font-size:32px">HR</span><div style="flex:1"><h1 style="font-size:28px">Finca El Rosal</h1><div class="muted">${ic('pin',16)} Vereda La Pradera, Subachoque · Hernando Rodríguez</div><p style="margin:10px 0 0;max-width:720px">Cultivamos fresa y tomate desde hace 22 años. Cosechamos los martes y los viernes, y entregamos en Subachoque, Madrid y Funza.</p></div><span class="seal">${ic('shield',16)}Pago contra entrega</span></div>
+  <h2 style="margin:32px 0 16px">Productos de la finca</h2><div class="pgrid">${[P('fresa'),P('tomate')].map(pcard).join('')}</div></div>${footer()}`;
+
+S.P05 = () => `<div style="min-height:100vh;display:flex;flex-direction:column;background:var(--bg)">
+  <div class="wrap" style="padding-top:24px"><a class="logo" href="#P01">${LOGO}AgriMarket</a></div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px">
+  <form class="card" style="width:460px;max-width:100%;padding:36px" onsubmit="doLogin(event)" novalidate>
+    <h1 style="font-size:28px">Inicia sesión</h1><p class="muted" style="margin:6px 0 24px">Entra con el correo con el que te registraste.</p>
+    <div id="lerr" style="display:${state.loginErr?'flex':'none'};margin-bottom:16px" class="errmsg" role="alert">${ic('info',18)}<span>Correo o contraseña incorrectos. Revísalos e inténtalo de nuevo.</span></div>
+    <label class="f" for="le">Correo electrónico</label><input id="le" class="inp ${state.loginErr?'bad':''}" type="email" value="${state.loginErr?'laura.martinez@correo.com':'laura.martinez@correo.com'}" autocomplete="email">
+    <div style="height:18px"></div>
+    <label class="f" for="lp">Contraseña</label><div style="position:relative"><input id="lp" class="inp ${state.loginErr?'bad':''}" type="password" value="${state.loginErr?'fresas12':'••••••••••'}" autocomplete="current-password"><button type="button" class="btn txt sm" style="position:absolute;right:4px;top:4px" onclick="const i=document.getElementById('lp');i.type=i.type==='password'?'text':'password'">${ic('eye',18)}Mostrar</button></div>
+    <div style="text-align:right;margin:8px 0 20px"><a href="#P05" class="small">¿Olvidaste tu contraseña?</a></div>
+    <button class="btn pri block">Ingresar</button>
+    <p class="small" style="text-align:center;margin:20px 0 0">¿No tienes cuenta? <a href="#P06"><b>Crear cuenta</b></a></p>
+    <p class="xs muted proto-only" style="text-align:center;margin:14px 0 0">Prototipo: escribe un correo con «hernando» para entrar como productor, con «admin» como administrador, o deja la contraseña vacía para ver el error.</p>
+  </form></div></div>`;
+
+S.P06 = () => `<div style="min-height:100vh;background:var(--bg)"><div class="wrap" style="padding-top:24px"><a class="logo" href="#P01">${LOGO}AgriMarket</a></div>
+  <div class="wrap" style="max-width:920px;padding-top:40px;text-align:center"><h1>¿Cómo quieres usar AgriMarket?</h1><p class="muted">Crear tu cuenta es gratis y toma menos de dos minutos.</p>
+  <div class="row split" style="gap:24px;margin-top:32px;align-items:stretch">
+    ${[['P07','box','Soy productor','Quiero vender mi cosecha directo, sin intermediarios.','#FDF0D9','#B85C00'],['P08','bag','Soy consumidor','Quiero comprar productos frescos de la finca.','#E8F5E9','#2E7D32']].map(([h,i,t,d,b,c])=>`<a href="#${h}" class="card" style="flex:1;padding:36px 28px;text-decoration:none;color:inherit;text-align:left;border:2px solid transparent" onmouseover="this.style.borderColor='${c}'" onmouseout="this.style.borderColor='transparent'"><div style="width:72px;height:72px;border-radius:16px;background:${b};color:${c};display:flex;align-items:center;justify-content:center;margin-bottom:18px">${ic(i,40)}</div><h2>${t}</h2><p class="muted" style="margin:6px 0 20px">${d}</p><span class="btn ${h==='P07'?'pri':'sec'}">Continuar</span></a>`).join('')}
+  </div><p class="small" style="margin-top:28px">¿Ya tienes cuenta? <a href="#P05"><b>Inicia sesión</b></a></p></div></div>`;
+
+const MUNIS = ['Subachoque','Madrid','Funza','Mosquera','Facatativá','El Rosal','Tenjo'];
+function regForm(prod){
+  return `<form onsubmit="doReg(event,${prod})" class="fgrid">
+    <div class="full"><label class="f" for="r1">Nombre completo <span class="req">*</span></label><input id="r1" class="inp" value="${prod?'Hernando Rodríguez':'Laura Martínez'}"></div>
+    <div><label class="f" for="r2">Celular <span class="req">*</span></label><input id="r2" class="inp" value="${prod?'312 456 7890':'301 222 3344'}" inputmode="tel"></div>
+    <div><label class="f" for="r3">Correo electrónico <span class="req">*</span></label><input id="r3" class="inp" value="${prod?'hernando.rodriguez@correo.com':'laura.martinez@correo.com'}"></div>
+    <div class="${prod?'':'full'}"><label class="f" for="r4">Contraseña <span class="req">*</span></label><input id="r4" class="inp" type="password" value="••••••••••"><div class="help">Mínimo 8 caracteres.</div></div>
+    ${prod?`<div><label class="f" for="r5">Nombre de la finca <span class="req">*</span></label><input id="r5" class="inp" value="Finca El Rosal"></div>`:''}
+    <div class="full"><label class="f" for="r6">Municipio <span class="req">*</span></label><select id="r6" class="inp">${MUNIS.map(m=>`<option ${m===(prod?'Subachoque':'Funza')?'selected':''}>${m}</option>`).join('')}</select></div>
+    <label class="check full"><input type="checkbox" onchange="this.form.querySelector('button').disabled=!this.checked"><span>Autorizo el tratamiento de mis datos personales según la <a href="#P0${prod?7:8}">política de privacidad</a> (Ley 1581 de 2012). <span class="req">*</span></span></label>
+    <div class="full"><button class="btn pri block" disabled>Crear cuenta</button><p class="small muted" style="text-align:center;margin:12px 0 0">Los campos con <span class="req">*</span> son obligatorios.</p></div>
+  </form>`;
+}
+S.P07 = () => `<div class="row split" style="min-height:100vh;align-items:stretch;gap:0;flex-wrap:nowrap">
+  <div style="flex:0 0 40%;background:linear-gradient(160deg,var(--p700),var(--p600));color:#fff;padding:40px 48px;display:flex;flex-direction:column;gap:24px">
+    <a class="logo" href="#P01" style="color:#fff">${LOGO}AgriMarket</a>
+    <div style="margin-top:auto"><h1 style="color:#fff;font-size:36px">Vende tu cosecha directo</h1><p style="font-size:18px;opacity:.92">Es gratis y no cobramos comisión.</p>
+    ${['Publica tus productos con foto y precio','Recibe solicitudes de compradores de la Sabana','Acuerda la entrega por WhatsApp y cobra al entregar'].map(t=>`<div class="row" style="gap:10px;margin-top:12px;flex-wrap:nowrap"><span style="width:28px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none">${ic('check',18,'#fff')}</span>${t}</div>`).join('')}</div>
+    <div class="card" style="overflow:hidden;margin-bottom:auto;max-width:360px">${art('fresa')}</div>
+  </div>
+  <div style="flex:1;padding:48px;display:flex;justify-content:center;background:var(--w)"><div style="width:560px;max-width:100%">
+    <a href="#P06" class="small">${ic('back',16)} Cambiar tipo de cuenta</a>
+    <h1 style="font-size:28px;margin:12px 0 4px">Crear cuenta de productor</h1><p class="muted" style="margin:0 0 28px">Un solo paso. Después podrás publicar tu primer producto.</p>
+    ${regForm(true)}</div></div></div>`;
+S.P08 = () => `<div style="min-height:100vh;background:var(--bg)"><div class="wrap" style="padding-top:24px"><a class="logo" href="#P01">${LOGO}AgriMarket</a></div>
+  <div style="display:flex;justify-content:center;padding:32px 16px"><div class="card" style="width:600px;max-width:100%;padding:36px">
+  <a href="#P06" class="small">${ic('back',16)} Cambiar tipo de cuenta</a>
+  <h1 style="font-size:28px;margin:12px 0 4px">Crear cuenta de consumidor</h1><p class="muted" style="margin:0 0 28px">Compra directo al productor y paga cuando recibas.</p>${regForm(false)}</div></div></div>`;
+
+// ---- Zona consumidor
+S.C01 = () => { const p=P('fresa'); return `${header('cat')}<div class="wrap" style="padding-top:24px">
+  <a href="#P03" class="small">${ic('back',16)} Volver al producto</a><h1 style="margin:12px 0 24px">Solicitar compra</h1>
+  <div class="row split" style="align-items:flex-start;gap:32px;flex-wrap:nowrap">
+  <form class="card pad" style="flex:1.4;padding:32px" onsubmit="event.preventDefault();go('C02')"><div class="fgrid">
+    <div><label class="f" for="c1">Cantidad (kg) <span class="req">*</span></label><input id="c1" class="inp" type="number" value="10" min="1" max="40" oninput="document.getElementById('tot').textContent='${'$'}'+(this.value*7000).toLocaleString('es-CO').replace(/,/g,'.')"><div class="help">Disponible: 40 kg</div></div>
+    <div><label class="f" for="c2">Fecha deseada de entrega <span class="req">*</span></label><input id="c2" class="inp" type="date" value="2026-11-14"><div class="help">El productor confirmará si puede ese día.</div></div>
+    <div class="full"><label class="f" for="c3">Punto de entrega <span class="req">*</span></label><select id="c3" class="inp"><option>Parque principal de Funza</option><option>Recoger en la finca (Subachoque)</option><option>Plaza de mercado de Madrid</option></select></div>
+    <div class="full"><label class="f" for="c4">Observaciones para el productor</label><textarea id="c4" class="inp">Si puede, fresas no tan maduras, son para postre del domingo.</textarea></div>
+    <div class="full"><button class="btn pri block" style="height:56px">Enviar solicitud</button></div></div></form>
+  <aside class="card pad" style="flex:1;position:sticky;top:96px"><h3>Resumen</h3>
+    <div class="row" style="gap:14px;margin:16px 0;flex-wrap:nowrap"><div class="thumb" style="width:88px;height:66px">${art('fresa')}</div><div><b>${p.n}</b><div class="small muted">${p.f} · ${p.m}</div><div class="small">${cop(p.p)} / kg</div></div></div>
+    <div style="border-top:1px solid var(--ink300);padding-top:14px" class="row"><span style="flex:1">Total estimado</span><span class="price" id="tot">$70.000</span></div>
+    <div class="seal" style="margin-top:16px;font-size:14px;padding:8px 12px;border-radius:8px">${ic('shield',18)}Pago contra entrega: no pagas nada ahora</div>
+  </aside></div></div>${footer()}`; };
+
+S.C02 = () => `${header('req')}<div class="wrap" style="max-width:720px;padding-top:48px">
+  <div class="card" style="padding:40px;text-align:center"><div style="width:80px;height:80px;border-radius:99px;background:var(--p100);color:var(--p700);display:flex;align-items:center;justify-content:center;margin:0 auto 18px">${ic('check',44)}</div>
+  <h1>¡Solicitud enviada!</h1><p class="muted" style="margin:8px 0 20px">Hernando, de la Finca El Rosal, la revisará. Te avisaremos por correo cuando responda.</p>
+  <div class="card" style="text-align:left;padding:20px;box-shadow:none;background:var(--bg)"><div class="row" style="justify-content:space-between"><b>Solicitud #1042</b>${badge('pend')}</div>
+    <div class="row" style="gap:14px;margin-top:14px;flex-wrap:nowrap"><div class="thumb" style="width:72px;height:54px">${art('fresa')}</div><div style="flex:1"><b>Fresa fresca · 10 kg</b><div class="small muted">Sáb 14 nov 2026 · Parque principal de Funza</div></div><span class="price">$70.000</span></div></div>
+  <div class="row" style="justify-content:center;margin-top:24px"><a class="btn pri" href="#C03">Ver mis solicitudes</a><a class="btn sec" href="#P01">Seguir comprando</a></div></div></div>${footer()}`;
+
+S.C03 = () => `${header('req')}<div class="wrap" style="padding-top:28px">
+  ${ptitle('Mis solicitudes','Consulta el estado de tus pedidos y comunícate con el productor.')}
+  <div class="tabs" role="tablist">${['Todas (4)','Pendientes (1)','Aceptadas (1)','Entregadas (1)','Rechazadas (1)'].map((t,i)=>`<a href="#C03" class="${i===0?'act':''}">${t}</a>`).join('')}</div>
+  <div class="card list" style="padding:4px 20px">${MYREQ.map(r=>{const p=P(r.pid);return `<a class="li" href="#C04_${r.id}"><div class="thumb" style="width:72px;height:54px">${art(r.pid)}</div><div style="flex:1;min-width:0"><b>${p.n} · ${r.qty} ${r.pid==='papa'?'bulto':r.pid==='cuajada'?'unidades':'kg'}</b><div class="small muted">${p.f} · Entrega: ${r.date}</div><div class="xs muted">Enviada: ${r.sent}</div></div><span class="price hide-m" style="font-size:18px">${cop(r.total)}</span>${badge(r.st)}<span class="hide-m" style="color:var(--ink500)">›</span></a>`}).join('')}</div></div>${footer()}`;
+
+S.C04 = (arg) => { const r = MYREQ.find(x=>x.id===arg) || MYREQ[1]; const p=P(r.pid);
+  const steps = r.st==='rej' ? [['Enviada','done'],['Rechazada','rej'],['Entregada','']] : [['Enviada','done'],['Aceptada',r.st!=='pend'?'done':''],['Entregada',r.st==='ent'?'done':'']];
+  return `${header('req')}<div class="wrap" style="max-width:880px;padding-top:24px">
+  <a href="#C03" class="small">${ic('back',16)} Mis solicitudes</a>
+  <div class="row" style="justify-content:space-between;margin:12px 0 20px"><h1 style="font-size:28px">Solicitud #${r.id.slice(2)}</h1>${badge(r.st)}</div>
+  <div class="card pad"><div class="tl">${steps.map(([t,c],i)=>`<div class="st ${c}"><div class="dot">${c==='done'?ic('check',18,'#fff'):c==='rej'?ic('x',18,'#fff'):i+1}</div>${t}</div>`).join('')}</div></div>
+  ${r.st==='acc'?`<div class="card pad" style="margin-top:20px;border-left:4px solid var(--p600)"><h3>¡${p.who.split(' ')[0]} aceptó tu pedido!</h3><p class="muted" style="margin:6px 0 16px">Escríbele para acordar la hora exacta de entrega. Pagas al recibir.</p><div class="row"><a class="btn wa" href="#W01">${ic('wa')}Escribir por WhatsApp</a><span class="muted">${ic('user',16)} ${p.who} · ${r.phone}</span></div></div>`:''}
+  ${r.st==='rej'?`<div class="card pad" style="margin-top:20px;border-left:4px solid var(--err)"><h3>El productor no pudo atender este pedido</h3><p class="muted" style="margin:6px 0 0">Motivo: ${r.why}. Puedes buscar el producto en otra finca.</p></div>`:''}
+  ${r.st==='pend'?`<div class="card pad" style="margin-top:20px;border-left:4px solid var(--acc)"><h3>Esperando respuesta del productor</h3><p class="muted" style="margin:6px 0 0">Cuando ${p.who.split(' ')[0]} acepte, aquí verás su contacto de WhatsApp.</p></div>`:''}
+  <div class="card pad" style="margin-top:20px"><h3 style="margin-bottom:14px">Detalle del pedido</h3>
+    <div class="row" style="gap:16px;flex-wrap:nowrap"><div class="thumb" style="width:96px;height:72px">${art(r.pid)}</div><div style="flex:1"><b>${p.n} · ${r.qty} ${{kg:'kg',libra:'libras',bulto:r.qty>1?'bultos':'bulto',unidad:'unidades'}[p.u]}</b><div class="small muted">${p.f} · ${p.m}</div></div><span class="price">${cop(r.total)}</span></div>
+    <table class="tbl" style="margin-top:16px"><tr><td class="muted">Fecha de entrega</td><td>${r.date}</td></tr><tr><td class="muted">Punto de entrega</td><td>${r.place}</td></tr><tr><td class="muted">Forma de pago</td><td>Contra entrega</td></tr></table></div></div>${footer()}`; };
+
+S.C05 = () => `${header('')}<div class="wrap" style="max-width:720px;padding-top:28px">${ptitle('Mi perfil')}<div class="card pad">${regForm(false).replace('Crear cuenta','Guardar cambios').replace(/<label class="check[\s\S]*?<\/label>/,'')}</div></div>${footer()}`;
+
+S.W01 = () => `<div style="min-height:100vh;background:#0B141A;color:#E9EDEF;display:flex;flex-direction:column">
+  <div style="background:#202C33;padding:14px 20px;display:flex;align-items:center;gap:14px"><a href="#C04_s-1031" style="color:#E9EDEF">${ic('back',22)}</a><span class="avatar" style="background:#2E7D32;color:#fff">MS</span><div><b>Marta Suárez</b><div class="xs" style="opacity:.7">Finca Santa Lucía</div></div><span class="xs" style="margin-left:auto;opacity:.6">Simulación de WhatsApp</span></div>
+  <div style="flex:1;padding:24px 20px;max-width:720px;width:100%;margin:0 auto"><div style="background:#005C4B;padding:10px 14px;border-radius:10px;max-width:80%;margin-left:auto">Hola, Marta. Soy Laura, te hice el pedido de 3 kg de mora por AgriMarket para el martes en el parque de Funza. ¿A qué hora te queda bien? 🙂<div class="xs" style="text-align:right;opacity:.7;margin-top:4px">10:12 a. m.</div></div></div>
+  <div style="padding:20px;text-align:center"><a class="btn sec" href="#C03" style="background:transparent;color:#fff;border-color:#fff">Fin de la misión · volver a AgriMarket</a></div></div>`;
+
+// ---- Zona productor
+S.R01 = () => { const pend = INREQ.filter(r=>r.st==='pend' && !(r.id==='s-1042'&&(state.accepted||state.rejected)));
+  return app('prod','R01','Panel', `${ptitle('Hola, Hernando 👋'.replace(' 👋',''),'Esto es lo que pasa hoy en la Finca El Rosal.',`<a class="btn pri" href="#R03">${ic('plus')}Publicar producto</a>`)}
+  <div class="kpis">${[['Solicitudes pendientes',pend.length,'var(--pend)'],['Aceptadas por entregar',1+(state.accepted?1:0),'var(--accd)'],['Entregadas este mes',12,'var(--ent)'],['Productos publicados',2+(state.published?1:0),'var(--ink900)']].map(([l,v,c])=>`<div class="card kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('')}</div>
+  <div class="row split" style="align-items:flex-start;gap:24px;margin-top:24px;flex-wrap:nowrap">
+    <section class="card pad" style="flex:1.3"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Solicitudes pendientes</h3><a href="#R04" class="small">Ver todas</a></div>
+      <div class="list">${pend.map(r=>{const p=P(r.pid);return `<a class="li" href="#R05_${r.id}"><span class="avatar">${r.who.split(' ').map(x=>x[0]).join('').slice(0,2)}</span><div style="flex:1"><b>${r.who}</b><div class="small muted">${r.qty} kg de ${p.n.toLowerCase()} · ${r.date}</div></div>${badge('pend')}<span class="btn sec sm hide-m">Ver</span></a>`}).join('')||'<p class="muted">No tienes solicitudes pendientes.</p>'}</div></section>
+    <section class="card pad" style="flex:1"><h3>Solicitudes entregadas por semana</h3><div class="small muted" style="margin:2px 0 8px">Últimas 6 semanas · total 31</div>
+      <div class="bars" role="img" aria-label="Solicitudes entregadas por semana: 3, 4, 5, 6, 6 y 7">${[3,4,5,6,6,7].map((v,i)=>`<div class="b ${i===5?'cur':''}"><b>${v}</b><i style="height:${v*17}px"></i></div>`).join('')}</div>
+      <div class="blab">${['5 oct','12 oct','19 oct','26 oct','2 nov','9 nov'].map(s=>`<span>${s}</span>`).join('')}</div></section>
+  </div>`); };
+
+S.R02 = () => { const rows=[[P('fresa'),'40 kg','vis'],[P('tomate'),'50 kg','vis']]; if(state.published) rows.unshift([P('arveja'),'40 libras','vis']);
+  if(!state.published) rows.push([{id:'uchuva',n:'Uchuva',p:8500,u:'kg'},'0 kg','off']);
+  return app('prod','R02','Mis productos', `${ptitle('Mis productos','Edita precios y cantidades, u oculta lo que ya no tengas.',`<a class="btn pri" href="#R03">${ic('plus')}Publicar producto</a>`)}
+  <div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Producto</th><th>Precio</th><th class="hm">Disponible</th><th>Estado</th><th class="hm">Acciones</th></tr></thead><tbody>
+  ${rows.map(([p,q,s])=>`<tr><td><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="thumb">${art(p.id)}</div><b>${p.n}</b></div></td><td>${cop(p.p)} / ${UNIT[p.u]}</td><td class="hm">${q}</td><td><span class="badge ${s==='vis'?'b-vis':'b-off'}">${s==='vis'?'Visible':'Oculto'}</span></td><td class="hm"><a class="btn txt sm" href="#R03">Editar</a><button class="btn txt sm" style="color:var(--ink700)">${s==='vis'?'Ocultar':'Mostrar'}</button></td></tr>`).join('')}
+  </tbody></table></div>`); };
+
+function pubForm(v1){
+  const units=['kg','libra','bulto','unidad','canastilla'];
+  return `<form class="card pad" style="padding:32px;max-width:820px;position:relative" onsubmit="event.preventDefault();state.published=true;go('R02');toast('Producto publicado. Ya aparece en el catálogo.')">
+  ${v1===true?'<span class="version-tag">v1</span>':v1===false?'<span class="version-tag" style="background:var(--p700)">v2</span>':''}
+  <div class="fgrid">
+    <div class="full"><label class="f" for="u1">Nombre del producto <span class="req">*</span></label><input id="u1" class="inp" value="Arveja verde" placeholder="Ej.: Fresa fresca"></div>
+    <div><label class="f" for="u2">Categoría <span class="req">*</span></label><select id="u2" class="inp"><option>Verduras</option><option>Frutas</option><option>Tubérculos</option><option>Lácteos</option></select></div>
+    ${v1===true?`<div><label class="f" for="u3">Unidad de venta <span class="req">*</span></label><select id="u3" class="inp">${units.map(u=>`<option>${u}</option>`).join('')}</select></div>`
+      :`<div class="full"><span class="f" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">¿Cómo lo vendes? <span class="req">*</span></span><div class="seg" role="radiogroup">${units.map(u=>`<label><input type="radio" name="un" value="${u}" ${v1===false&&u==='libra'?'checked':''} onchange="document.getElementById('pv').textContent='Así lo verán: '+'${'$'}'+(document.getElementById('u4').value||'0')+' por '+this.value"><span>${u==='kg'?'Kilo (kg)':u==='libra'?'Libra (lb)':u[0].toUpperCase()+u.slice(1)}</span></label>`).join('')}</div></div>`}
+    <div><label class="f" for="u4">Precio por ${v1===true?'unidad':'unidad elegida'} (COP) <span class="req">*</span></label><input id="u4" class="inp" value="5.500" inputmode="numeric">${v1===true?'':`<div class="help" id="pv" style="color:var(--p700);font-weight:600">Así lo verán: $5.500 por ${v1===false?'libra':'…'}</div>`}</div>
+    <div><label class="f" for="u5">Cantidad disponible <span class="req">*</span></label><input id="u5" class="inp" value="40" inputmode="numeric"></div>
+    <div class="full"><label class="f">Foto del producto <span class="req">*</span></label>
+      ${v1===true?`<div class="row" style="gap:10px"><input class="inp" style="flex:1" value="Ningún archivo seleccionado" readonly><button type="button" class="btn sec sm">Examinar…</button></div>`
+        :`<div class="drop">${ic('camera',40,'#2E7D32')}<div style="font-weight:600;font-size:17px;margin-top:6px">Tomar foto o elegir de la galería</div><div class="small muted">JPG o PNG. La reducimos para que cargue rápido aunque la señal sea débil.</div><button type="button" class="btn sec sm" style="margin-top:12px">Subir foto</button></div>`}</div>
+    <div class="full"><label class="f" for="u6">Descripción <span class="muted" style="font-weight:400">(opcional)</span></label><textarea id="u6" class="inp" placeholder="Variedad, tamaño, cómo se entrega…"></textarea></div>
+    <div class="full row" style="justify-content:flex-end"><a class="btn txt" href="#R02">Cancelar</a><button class="btn pri">Publicar</button></div>
+  </div></form>`;
+}
+S.R03  = () => app('prod','R02','Publicar producto', `${ptitle('Publicar producto','Completa los datos. Los campos con * son obligatorios.')}${pubForm(null)}`,'R02');
+S.R03v1= () => app('prod','R02','Publicar producto', `${ptitle('Publicar producto','Versión 1 (antes de la prueba)')}${pubForm(true)}`,'R02');
+S.R03v2= () => app('prod','R02','Publicar producto', `${ptitle('Publicar producto','Versión 2 (después de la prueba)')}${pubForm(false)}`,'R02');
+
+S.R04 = () => { const list = INREQ.map(r=> r.id==='s-1042' ? {...r, st: state.accepted?'acc':state.rejected?'rej':'pend'} : r);
+  return app('prod','R04','Solicitudes', `${ptitle('Solicitudes recibidas','Acepta o rechaza los pedidos de tus clientes.')}
+  <div class="tabs">${[['Pendientes','pend'],['Aceptadas','acc'],['Entregadas','ent'],['Rechazadas','rej']].map(([t,s],i)=>`<a href="#R04" class="${i===0?'act':''}">${t} (${list.filter(r=>r.st===s).length})</a>`).join('')}</div>
+  <div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Cliente</th><th>Pedido</th><th class="hm">Entrega</th><th class="hm">Total</th><th>Estado</th></tr></thead><tbody>
+  ${list.map(r=>{const p=P(r.pid);return `<tr class="click" onclick="go('R05_${r.id}')"><td><b>${r.who}</b></td><td>${r.qty} kg · ${p.n}</td><td class="hm">${r.date}<div class="xs muted">${r.place}</div></td><td class="hm">${cop(r.total)}</td><td>${badge(r.st)}</td></tr>`}).join('')}
+  </tbody></table></div>`); };
+
+S.R05 = (arg) => { const base = INREQ.find(x=>x.id===arg) || INREQ[0]; const p=P(base.pid);
+  let st = base.st; if(base.id==='s-1042'){ st = state.delivered?'ent':state.accepted?'acc':state.rejected?'rej':'pend'; }
+  const stock = base.pid==='fresa' ? 40 : 50;
+  return app('prod','R04','Solicitud', `<a href="#R04" class="small">${ic('back',16)} Solicitudes recibidas</a>
+  <div class="row" style="justify-content:space-between;margin:12px 0 20px"><h1 style="font-size:28px">Solicitud de ${base.who}</h1>${badge(st)}</div>
+  <div class="row split" style="align-items:flex-start;gap:24px;flex-wrap:nowrap">
+   <div style="flex:1.4" class="stack">
+    <section class="card pad"><div class="row" style="gap:16px;flex-wrap:nowrap"><div class="thumb" style="width:110px;height:82px">${art(base.pid)}</div><div style="flex:1"><div class="small muted">Pedido #${base.id.slice(2)}</div><h2>${base.qty} kg · ${p.n}</h2><div class="price">${cop(base.total)} <span class="small muted" style="font-family:Inter">(${cop(p.p)} / kg)</span></div></div></div>
+      <div class="row" style="margin-top:16px;gap:10px;background:var(--p50);border-radius:8px;padding:12px 14px;flex-wrap:nowrap">${ic('box',20,'#2E7D32')}<span>Tienes <b>${stock} kg</b> disponibles de ${p.n.toLowerCase()}. Después de esta entrega te quedarían ${stock-base.qty} kg.</span></div>
+      <table class="tbl" style="margin-top:12px"><tr><td class="muted">Fecha de entrega</td><td>${base.date} de 2026</td></tr><tr><td class="muted">Punto de entrega</td><td>${base.place}</td></tr><tr><td class="muted">Pago</td><td>Contra entrega</td></tr>${base.note?`<tr><td class="muted">Observaciones</td><td>${base.note}</td></tr>`:''}</table></section>
+   </div>
+   <aside class="card pad" style="flex:1">
+    ${st==='pend'?`<h3>¿Puedes atender este pedido?</h3><p class="muted small" style="margin:6px 0 18px">Al aceptar, ${base.who.split(' ')[0]} verá tu WhatsApp para acordar la hora.</p>
+      <button class="btn pri block" onclick="state.accepted=true;state.rejected=false;render();toast('Solicitud aceptada. Avisamos a ${base.who.split(' ')[0]}.')">${ic('check')}Aceptar</button>
+      <button class="btn dan block" style="margin-top:12px" onclick="openReject()">${ic('x')}Rechazar</button>`:''}
+    ${st==='acc'?`<h3>Pedido aceptado</h3><p class="muted small" style="margin:6px 0 16px">Contacta a ${base.who.split(' ')[0]} para acordar la entrega.</p>
+      <div class="row" style="gap:10px;margin-bottom:16px;flex-wrap:nowrap"><span class="avatar">${base.who.split(' ').map(x=>x[0]).join('').slice(0,2)}</span><div><b>${base.who}</b><div class="small muted">${base.phone}</div></div></div>
+      <a class="btn wa block" href="#R05_${base.id}">${ic('wa')}Escribir por WhatsApp</a>
+      <button class="btn sec block" style="margin-top:12px" onclick="state.delivered=true;render();toast('Marcada como entregada.')">Marcar como entregada</button>`:''}
+    ${st==='rej'?`<h3>Solicitud rechazada</h3><p class="muted small" style="margin:6px 0 0">Le informamos a ${base.who.split(' ')[0]} el motivo.</p>`:''}
+    ${st==='ent'?`<h3>Pedido entregado</h3><p class="muted small" style="margin:6px 0 0">Se suma a tu reporte de entregas de la semana.</p>`:''}
+   </aside></div>`); };
+
+S.R06 = () => app('prod','R06','Perfil y finca', `${ptitle('Perfil y finca','Así te ven los compradores.')}<div class="card pad" style="max-width:820px">${regForm(true).replace('Crear cuenta','Guardar cambios').replace(/<label class="check[\s\S]*?<\/label>/,'').replace(' disabled>','>')}</div>`);
+
+// ---- Zona administrador
+S.A01 = () => app('adm','A01','Administración', `${ptitle('Resumen de la plataforma','Noviembre de 2026')}
+  <div class="kpis">${[['Productores','48'],['Consumidores','210'],['Productos publicados','136'],['Solicitudes del mes','92']].map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
+  <div class="row split" style="align-items:flex-start;gap:24px;margin-top:24px;flex-wrap:nowrap">
+   <section class="card pad" style="flex:1.3"><h3>Solicitudes por estado</h3><div class="small muted" style="margin:2px 0 14px">92 solicitudes en noviembre</div>
+    <div class="stk" role="img" aria-label="Pendientes 14, aceptadas 21, entregadas 49, rechazadas 8">${[[14,'#F4A62A'],[21,'#2E7D32'],[49,'#1565C0'],[8,'#C62828']].map(([v,c])=>`<i style="flex:${v};background:${c}"></i>`).join('<i style="width:2px;background:#fff"></i>')}</div>
+    <div class="leg">${[['Pendientes',14,'#F4A62A'],['Aceptadas',21,'#2E7D32'],['Entregadas',49,'#1565C0'],['Rechazadas',8,'#C62828']].map(([t,v,c])=>`<span><i style="background:${c}"></i>${t} <b>${v}</b></span>`).join('')}</div>
+    <h3 style="margin-top:28px">Municipios con más productos</h3>
+    ${[['Subachoque',38],['Madrid',31],['Facatativá',27],['Funza',22],['Mosquera',18]].map(([m,v])=>`<div class="row" style="gap:12px;margin-top:10px;flex-wrap:nowrap"><span style="width:110px" class="small">${m}</span><div style="flex:1;background:var(--ink100);border-radius:4px;height:14px"><div style="width:${v/38*100}%;height:100%;background:var(--p600);border-radius:4px"></div></div><b class="small" style="width:28px;text-align:right">${v}</b></div>`).join('')}
+   </section>
+   <section class="card pad" style="flex:1"><div class="row" style="justify-content:space-between"><h3>Pendientes de moderación</h3><a href="#A03" class="small">Ver todo</a></div>
+    <div class="list" style="margin-top:6px">${[['Publicación «Leche cruda»','Reportada 2 veces · Producto no permitido'],['Usuario jgomez','3 reportes · Mensajes ofensivos']].map(([a,b])=>`<a class="li" href="#A03">${ic('flag',22,'#C62828')}<div style="flex:1"><b>${a}</b><div class="small muted">${b}</div></div><span class="btn sec sm">Revisar</span></a>`).join('')}</div></section>
+  </div>`);
+
+S.A02 = () => app('adm','A02','Categorías', `${ptitle('Categorías de productos','Organizan el catálogo y los filtros.',`<button class="btn pri">${ic('plus')}Nueva categoría</button>`)}
+  <div class="card" style="overflow:hidden;max-width:900px"><table class="tbl"><thead><tr><th>Categoría</th><th>Productos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+  ${[['Frutas',42,1],['Verduras',39,1],['Tubérculos',27,1],['Lácteos',18,1],['Hierbas aromáticas',10,1],['Huevos',0,0]].map(([c,n,a])=>`<tr><td><b>${c}</b></td><td>${n}</td><td><span class="badge ${a?'b-vis':'b-off'}">${a?'Activa':'Inactiva'}</span></td><td><button class="btn txt sm">Editar</button><button class="btn txt sm" style="color:var(--ink700)">${a?'Desactivar':'Activar'}</button></td></tr>`).join('')}
+  </tbody></table></div>`);
+
+S.A03 = () => app('adm','A03','Moderación', `${ptitle('Moderación','Revisa los reportes de usuarios y publicaciones.')}
+  <div class="tabs"><a class="act" href="#A03">Pendientes (2)</a><a href="#A03">Resueltos (14)</a></div>
+  <div class="stack">${[['Publicación','«Leche cruda» · Finca La Cumbre (Tenjo)','Reportada 2 veces: producto no permitido sin registro sanitario.','Ocultar publicación'],['Usuario','jgomez · consumidor (Mosquera)','3 reportes de productores: mensajes ofensivos por WhatsApp.','Suspender usuario']].map(([t,a,b,c])=>`<div class="card pad row" style="gap:20px"><div style="width:52px;height:52px;border-radius:12px;background:var(--rej-bg);color:var(--rej);display:flex;align-items:center;justify-content:center">${ic('flag',26)}</div><div style="flex:1;min-width:240px"><span class="xs muted" style="text-transform:uppercase;font-weight:700;letter-spacing:.04em">${t}</span><div><b>${a}</b></div><div class="small muted">${b}</div></div><button class="btn txt sm">Descartar</button><button class="btn dan sm">${c}</button></div>`).join('')}</div>`);
+
+/* ===================== Interacciones ===================== */
+function needLogin(next){ if(state.role!=='consumer'){ state.next=next; go('P05'); return false; } return true; }
+function doLogin(e){ e.preventDefault(); const em=document.getElementById('le').value.toLowerCase(); const pw=document.getElementById('lp').value;
+  if(!pw){ state.loginErr=true; render(); return; } state.loginErr=false;
+  if(em.includes('admin')){ state.role='admin'; go('A01'); } else if(em.includes('hernando')){ state.role='prod'; go('R01'); }
+  else { state.role='consumer'; go(state.next||'P01'); state.next=null; } }
+function doReg(e,prod){ e.preventDefault(); if(prod){ state.role='prod'; go('R01'); toast('¡Bienvenido, Hernando! Ya puedes publicar tu primer producto.'); } else { state.role='consumer'; go('P01'); toast('¡Cuenta creada! Bienvenida a AgriMarket.'); } }
+function openReject(){ const ov=document.getElementById('ov');
+  ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Rechazar solicitud</h2><p class="muted" style="margin:6px 0 18px">Cuéntale a Laura por qué no puedes atender el pedido. Le enviaremos este motivo.</p>
+  <div class="stack" style="--g:10px">${['No tengo disponibilidad para esa fecha','No tengo la cantidad solicitada','El punto de entrega me queda lejos','Otro motivo'].map((m,i)=>`<label class="check"><input type="radio" name="mot" ${i===0?'checked':''} style="accent-color:var(--err)">${m}</label>`).join('')}</div>
+  <textarea class="inp" style="margin-top:14px" placeholder="Mensaje opcional para Laura"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn txt" onclick="closeOv()">Cancelar</button><button class="btn pri" style="background:var(--err)" onclick="state.rejected=true;state.accepted=false;closeOv();render();toast('Solicitud rechazada. Le avisamos a Laura.')">Confirmar rechazo</button></div></div>`;
+  ov.classList.add('on'); }
+function closeOv(){ document.getElementById('ov').classList.remove('on'); }
+document.getElementById('ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeOv(); });
+let tt; function toast(m){ const t=document.getElementById('toast'); t.innerHTML=ic('check',20,'#81C784')+m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),3200); }
+function go(h){ location.hash = h; }
+
+/* ===================== Router ===================== */
+const AREA = {C:'consumer',R:'prod',A:'admin'};
+function render(){
+  const raw = (location.hash||'#P01').slice(1); const i=raw.indexOf('_'); const id=i<0?raw:raw.slice(0,i), arg=i<0?undefined:raw.slice(i+1);
+  const fn = S[id] || S.P01;
+  // entrar directo a una zona privada asume la sesión del rol correspondiente
+  const z = AREA[id[0]]; if(z && state.role!==z) state.role = z;
+  if(id==='P05' && arg==='err') state.loginErr=true;
+  const root=document.getElementById('root'); root.innerHTML = `<div class="screen on" data-id="${id}">${fn(arg)}</div>`;
+  if(arg==='modal') openReject(); else closeOv();
+  if(arg==='toast') toast('Producto publicado. Ya aparece en el catálogo.');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+// parámetros solo para capturas: ?shot=1&role=consumer
+const qs = new URLSearchParams(location.search);
+if(qs.get('shot')) document.body.classList.add('shot');
+if(qs.get('role')) state.role = qs.get('role');
+if(qs.get('acc')) state.accepted = true;
+if(qs.get('pub')) state.published = true;
+
+/* índice del prototipo */
+const IDX = [['Zona pública',[['P01','P01 Inicio / Catálogo'],['P02','P02 Resultados'],['P02E','P02-E Sin resultados'],['P03','P03 Detalle de producto'],['P04','P04 Perfil del productor'],['P05','P05 Iniciar sesión'],['P05_err','P05 Error de inicio de sesión'],['P06','P06 Tipo de cuenta'],['P07','P07 Registro de productor'],['P08','P08 Registro de consumidor']]],
+ ['Consumidor',[['C01','C01 Solicitud de compra'],['C02','C02 Confirmación'],['C03','C03 Mis solicitudes'],['C04_s-1031','C04 Detalle (aceptada)'],['C05','C05 Mi perfil']]],
+ ['Productor',[['R01','R01 Panel'],['R02','R02 Mis productos'],['R03','R03 Publicar producto'],['R03v1','R03 versión 1 (antes)'],['R04','R04 Solicitudes recibidas'],['R05_s-1042','R05 Detalle de solicitud'],['R05_modal','R05 Modal de rechazo'],['R06','R06 Perfil y finca']]],
+ ['Administrador',[['A01','A01 Panel'],['A02','A02 Categorías'],['A03','A03 Moderación']]]];
+document.getElementById('idx').innerHTML = '<div style="font-weight:700;margin-bottom:4px">Prototipo AgriMarket · v2</div><div class="xs muted">Navega haciendo clic en la interfaz o salta a una pantalla.</div>' + IDX.map(([g,l])=>`<b>${g}</b>${l.map(([h,t])=>`<a href="#${h}" onclick="document.getElementById('idx').classList.remove('on')">${t}</a>`).join('')}`).join('');
+document.getElementById('fab').onclick = () => { const x=document.getElementById('idx'); x.classList.toggle('on'); document.getElementById('fab').setAttribute('aria-expanded', x.classList.contains('on')); };
+render();
+</script>
+</body>
+</html>
