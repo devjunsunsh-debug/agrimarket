@@ -1,0 +1,53 @@
+/* Tokens de diseño de AgriMarket.
+   Valores copiados del UI Kit en Figma (página «01 UI Kit»): cada valor se define una sola vez. */
+:root {
+  /* Color · primario (verde cosecha) */
+  --color-primary-50: #F1F8F1;
+  --color-primary-100: #E8F5E9;
+  --color-primary-300: #81C784;
+  --color-primary-600: #2E7D32;
+  --color-primary-700: #1B5E20;
+  /* Color · secundario y acento */
+  --color-secondary-600: #B85C00;
+  --color-accent-500: #F4A62A;
+  --color-accent-100: #FDF0D9;
+  /* Color · neutros (tinta) */
+  --color-ink-900: #1F2A1F;
+  --color-ink-700: #3E4A3E;
+  --color-ink-500: #6B756B;
+  --color-ink-300: #C9CFC9;
+  --color-ink-100: #F1F3F0;
+  --color-bg: #F7F8F5;
+  --color-surface: #FFFFFF;
+  /* Color · semánticos */
+  --color-error: #C62828;
+  --color-warning: #9A5B00;
+  --color-info: #1565C0;
+  --color-whatsapp: #1B7A43;
+  /* Color · estados de solicitud (insignias) */
+  --status-pending-bg: #FFF4D6;  --status-pending-fg: #8A5A00;
+  --status-accepted-bg: #E8F5E9; --status-accepted-fg: #1B5E20;
+  --status-rejected-bg: #FDECEA; --status-rejected-fg: #B71C1C;
+  --status-delivered-bg: #E3F0FB; --status-delivered-fg: #0D47A1;
+
+  /* Tipografía */
+  --font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-lg: 20px;
+  --text-h3: 20px; --text-h2: 24px; --text-h1: 32px; --text-display: 40px;
+
+  /* Espaciado (retícula de 4 px) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-14: 56px;
+
+  /* Radios y elevación */
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(31,42,31,.08), 0 1px 3px rgba(31,42,31,.06);
+  --shadow-2: 0 4px 12px rgba(31,42,31,.10);
+  --shadow-3: 0 12px 32px rgba(31,42,31,.18);
+
+  /* Componentes */
+  --control-height: 48px;
+  --control-height-sm: 40px;
+  --container-max: 1280px;
+}
