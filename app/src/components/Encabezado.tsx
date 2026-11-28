@@ -1,6 +1,7 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSesion } from '../hooks/useSesion';
 import { iniciales } from '../services/formato';
+import { Icono } from './Icono';
 import { Logo } from './Logo';
 
 export function Encabezado({ pendientes = 0 }: { pendientes?: number }) {
@@ -23,9 +24,10 @@ export function Encabezado({ pendientes = 0 }: { pendientes?: number }) {
         <div className="right">
           {usuario ? (
             <>
-              {consumidor && <Link className="btn btn-text btn-sm hide-m" to="/mis-solicitudes">Mis solicitudes</Link>}
+              {consumidor && <Link className="btn btn-secondary btn-sm show-m" to="/mis-solicitudes" aria-label="Mis solicitudes"><Icono nombre="bag" tam={18} />Mis pedidos</Link>}
+              {usuario.rol === 'productor' && <Link className="btn btn-secondary btn-sm show-m" to="/productor">Mi panel</Link>}
               <span className="avatar" title={usuario.nombre} aria-label={`Sesión de ${usuario.nombre}`}>{iniciales(usuario.nombre)}</span>
-              <button className="btn btn-secondary btn-sm" onClick={() => { cerrarSesion(); ir('/'); }}>Salir</button>
+              <button className="btn btn-secondary btn-sm" aria-label="Salir" onClick={() => { cerrarSesion(); ir('/'); }}><Icono nombre="out" tam={18} /><span className="hide-m">Salir</span></button>
             </>
           ) : (
             <Link className="btn btn-primary btn-sm" to="/ingresar">Iniciar sesión</Link>
