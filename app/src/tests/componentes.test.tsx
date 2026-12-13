@@ -37,7 +37,7 @@ describe('Catálogo (consumidor)', () => {
   });
 });
 
-describe('Solicitar compra (HU-05)', () => {
+describe('Solicitar compra (HU-09)', () => {
   it('muestra errores junto a cada campo si faltan datos', async () => {
     iniciarComo('laura');
     renderizar(<SolicitarCompra />, { ruta: '/producto/fresa/solicitar', patron: '/producto/:id/solicitar' });
@@ -58,7 +58,7 @@ describe('Solicitar compra (HU-05)', () => {
   });
 });
 
-describe('Solicitudes recibidas (HU-08)', () => {
+describe('Solicitudes recibidas (HU-10)', () => {
   it('el productor acepta una solicitud y pasa a Aceptadas', async () => {
     iniciarComo('u-hernando');
     renderizar(<SolicitudesRecibidas />);
@@ -80,5 +80,17 @@ describe('Solicitudes recibidas (HU-08)', () => {
     await userEvent.click(confirmar);
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(JSON.parse(localStorage.getItem('agrimarket.solicitudes.v1')!).find((s: { id: string }) => s.id === 's-1038')).toMatchObject({ estado: 'rechazada', motivo_rechazo: 'No entrego en ese lugar' });
+  });
+});
+
+describe('Mejoras de usabilidad (iteración 2)', () => {
+  it('el error de un campo desaparece al corregirlo', async () => {
+    iniciarComo('laura');
+    renderizar(<SolicitarCompra />, { ruta: '/producto/fresa/solicitar', patron: '/producto/:id/solicitar' });
+    await userEvent.click(await screen.findByRole('button', { name: /Enviar solicitud/ }));
+    expect(screen.getByText(/Revisa los 2 campos/)).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText(/Lugar de entrega/), 'Recoger en la finca');
+    expect(screen.queryByText(/Elige dónde/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Elige la fecha/)).toBeInTheDocument();
   });
 });

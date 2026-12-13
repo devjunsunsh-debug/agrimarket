@@ -13,7 +13,7 @@ import { api } from '../../services/api';
 import { codigoSolicitud, formatoCOP, formatoUnidad } from '../../services/formato';
 import { hoyISO, validarSolicitud, type ErroresSolicitud } from '../../services/validaciones';
 
-/** C01 · Formulario de solicitud de compra (HU-05). Guarda la solicitud en la base de datos. */
+/** C01 · Formulario de solicitud de compra (HU-09 · RF-12, RF-13). Guarda la solicitud en la base de datos. */
 export default function SolicitarCompra() {
   const { id } = useParams();
   const { producto: p, cargando } = useProducto(id);
@@ -54,6 +54,8 @@ export default function SolicitarCompra() {
     }
   };
 
+  // Mejora de usabilidad (iteración 2): el error de un campo desaparece apenas el usuario lo corrige.
+  const limpiar = (k: keyof ErroresSolicitud) => errores[k] && setErrores((e) => ({ ...e, [k]: undefined }));
   const campo = (k: keyof ErroresSolicitud) => ({ id: `campo-${k}`, 'aria-invalid': !!errores[k], 'aria-describedby': errores[k] ? `error-${k}` : undefined });
   const errorDe = (k: keyof ErroresSolicitud) => errores[k] && <div className="field-error" id={`error-${k}`}>{errores[k]}</div>;
 
@@ -66,25 +68,26 @@ export default function SolicitarCompra() {
         <div className="split">
           <form className="card pad" onSubmit={enviar} noValidate>
             {errorEnvio && <div style={{ marginBottom: 16 }}><MensajeError texto={errorEnvio} /></div>}
+            {Object.values(errores).filter(Boolean).length > 1 && <div className="alert alert-error" role="alert" style={{ marginBottom: 16 }}><Icono nombre="info" tam={18} />Revisa los {Object.values(errores).filter(Boolean).length} campos marcados en rojo.</div>}
             <div className="fgrid">
               <div className="full">
                 <label className="field-label" htmlFor="campo-cantidad">¿Cuánto necesitas? ({formatoUnidad(p.unidad, 2)}) <span className="required">*</span></label>
                 <div className="qty">
-                  <button type="button" className="btn btn-secondary btn-sm" aria-label="Restar uno" onClick={() => setCantidad((c) => Math.max(1, c - 1))}>−</button>
-                  <input className="input" type="number" min={1} max={p.disponible} inputMode="numeric" value={Number.isNaN(cantidad) ? '' : cantidad} onChange={(e) => setCantidad(parseInt(e.target.value, 10))} {...campo('cantidad')} />
-                  <button type="button" className="btn btn-secondary btn-sm" aria-label="Sumar uno" onClick={() => setCantidad((c) => Math.min(p.disponible, (c || 0) + 1))}>+</button>
+                  <button type="button" className="btn btn-secondary btn-sm" aria-label="Restar uno" onClick={() => { setCantidad((c) => Math.max(1, c - 1)); limpiar('cantidad'); }}>−</button>
+                  <input className="input" type="number" min={1} max={p.disponible} inputMode="numeric" value={Number.isNaN(cantidad) ? '' : cantidad} onChange={(e) => { setCantidad(parseInt(e.target.value, 10)); limpiar('cantidad'); }} {...campo('cantidad')} />
+                  <button type="button" className="btn btn-secondary btn-sm" aria-label="Sumar uno" onClick={() => { setCantidad((c) => Math.min(p.disponible, (c || 0) + 1)); limpiar('cantidad'); }}>+</button>
                   <span className="muted small">de {p.disponible} disponibles</span>
                 </div>
                 {errorDe('cantidad')}
               </div>
               <div>
                 <label className="field-label" htmlFor="campo-fecha_entrega">Fecha de entrega <span className="required">*</span></label>
-                <input className="input" type="date" min={hoyISO()} value={fecha} onChange={(e) => setFecha(e.target.value)} {...campo('fecha_entrega')} />
+                <input className="input" type="date" min={hoyISO()} value={fecha} onChange={(e) => { setFecha(e.target.value); limpiar('fecha_entrega'); }} {...campo('fecha_entrega')} />
                 {errorDe('fecha_entrega') || <div className="help">Desde mañana. El productor confirma si puede.</div>}
               </div>
               <div>
                 <label className="field-label" htmlFor="campo-lugar_entrega">Lugar de entrega <span className="required">*</span></label>
-                <select className="input" value={lugar} onChange={(e) => setLugar(e.target.value)} {...campo('lugar_entrega')}>
+                <select className="input" value={lugar} onChange={(e) => { setLugar(e.target.value); limpiar('lugar_entrega'); }} {...campo('lugar_entrega')}>
                   <option value="">Elige un lugar</option>
                   {LUGARES_ENTREGA.map((l) => <option key={l}>{l}</option>)}
                 </select>
@@ -92,7 +95,7 @@ export default function SolicitarCompra() {
               </div>
               <div className="full">
                 <label className="field-label" htmlFor="campo-consumidor_telefono">Tu celular (WhatsApp) <span className="required">*</span></label>
-                <input className="input" type="tel" inputMode="numeric" autoComplete="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} {...campo('consumidor_telefono')} />
+                <input className="input" type="tel" inputMode="numeric" autoComplete="tel" value={telefono} onChange={(e) => { setTelefono(e.target.value); limpiar('consumidor_telefono'); }} {...campo('consumidor_telefono')} />
                 {errorDe('consumidor_telefono') || <div className="help">El productor lo verá solo si acepta tu solicitud.</div>}
               </div>
               <div className="full">
